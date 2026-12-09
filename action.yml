@@ -1,0 +1,78 @@
+name: Seviranta accessibility check
+description: Automated WCAG 2.1 and 2.2 AA checks for each deployment, with a clear summary and an optional gate on new issues.
+author: 1Star BV (Seviranta)
+branding:
+  icon: check-circle
+  color: blue
+
+inputs:
+  api-key:
+    description: Seviranta API key (sv_...). Always pass it from a secret, for example secrets.SEVIRANTA_API_KEY.
+    required: true
+  url:
+    description: Address of the deployment to check, for example https://preview.example.com. Without paths, exactly this page is checked; with paths, give the site address only.
+    required: true
+  paths:
+    description: Pages to check on that site, one per line or separated by commas, for example / and /pricing.
+    required: false
+    default: ""
+  mode:
+    description: report (default) never fails the build on findings. gate fails the build on new issues at or above fail-on (paid plans).
+    required: false
+    default: report
+  fail-on:
+    description: Lowest severity that fails the build in gate mode. critical, serious, moderate or minor.
+    required: false
+    default: serious
+  fail-on-unknown:
+    description: In gate mode, also fail on issues on pages the baseline never checked.
+    required: false
+    default: "false"
+  base-branch:
+    description: Branch whose latest check is the baseline. Default the pull request's base branch, otherwise the repository's default branch.
+    required: false
+    default: ""
+  locale:
+    description: Language the browser asks for, for example nl-NL. Default en-US.
+    required: false
+    default: ""
+  timeout-minutes:
+    description: Stop waiting (and cancel the scan) after this many minutes.
+    required: false
+    default: "15"
+  fail-on-service-error:
+    description: Fail the step when the check cannot run because of a problem on Seviranta's side. By default such a run passes with a warning.
+    required: false
+    default: "false"
+  vercel-bypass-secret:
+    description: Vercel Protection Bypass for Automation secret, for protected preview deployments. Pass it from a secret; it opens every preview of the project.
+    required: false
+    default: ""
+  basic-auth-user:
+    description: User name for a preview behind Basic Auth.
+    required: false
+    default: ""
+  basic-auth-password:
+    description: Password for a preview behind Basic Auth. Pass it from a secret.
+    required: false
+    default: ""
+  api-url:
+    description: Seviranta API address. Leave empty for the default.
+    required: false
+    default: ""
+
+outputs:
+  scan-id:
+    description: Id of the Seviranta scan, empty when no scan was started.
+  outcome:
+    description: passed, issues, inconclusive, error, cancelled or skipped.
+  new-issues:
+    description: Number of new issues compared with the baseline. Empty when nothing was compared.
+  total-issues:
+    description: Number of issues found. Empty when there is no result.
+  report-url:
+    description: Link to the full report. Empty until the report is available.
+
+runs:
+  using: node24
+  main: dist/index.js
