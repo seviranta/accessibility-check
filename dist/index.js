@@ -873,7 +873,8 @@ var ERROR_FIXES = {
     return `Fix: this key is bound to ${site}${pats.length ? ` and previews matching ${pats.join(", ")}` : ""}. Use an address on ${site}, or add a preview pattern for this address to the key in the dashboard.`;
   },
   preview_needs_site_key: () => "Fix: create a key bound to your site with a preview pattern for these addresses (for example project-*-team.vercel.app) and use that key.",
-  shopify_store: () => "Fix: check Shopify stores with the Seviranta app from the Shopify App Store and remove this CI step for this store.",
+  // Neutral on purpose: this text ships in a fixed release and must stay true before and after the Shopify app is published.
+  shopify_store: () => "Fix: remove this CI step for this store. Seviranta checks Shopify stores with its app for Shopify instead; the message above says where to get it.",
   plan_required: () => `Fix: see ${PRICING_URL}.`,
   site_limit: (d) => `Fix: check a site that is already in use (previews share its slot when its key has a matching preview pattern)${upgrade(d)}.`,
   queue_full: (d) => d.scope === "global" ? "Fix: nothing on your side; the check waits and retries by itself." : "Fix: let the other checks of this account finish, or cancel older ones (use concurrency with cancel-in-progress in the workflow).",
